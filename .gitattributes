@@ -1,0 +1,15 @@
+# 默认让 git 自动处理文本文件换行
+* text=auto
+
+# Mac/Linux 脚本必须是 LF，否则在 macOS 上无法执行
+*.command text eol=lf
+*.sh text eol=lf
+*.spec text eol=lf
+
+# Windows 批处理必须是 CRLF
+*.bat text eol=crlf
+
+# 二进制文件不做换行转换
+*.png binary
+*.ico binary
+*.icns binary
