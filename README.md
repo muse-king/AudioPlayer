@@ -36,3 +36,12 @@ Windows 打包时准备独立 FFmpeg 可执行文件并放入 PATH，安装 PyIn
 Windows 需要 WebView2 运行时。解压后保留 _internal 目录，运行 Audio Player.exe。按 Alt+F4 退出。
 
 Mac 请先安装 Python 3.12 或 3.13，联网双击 Build Mac.command 生成本机应用，或在该目录执行 bash "Build Mac.command"。移入应用程序目录后再启动，新版只注册小键盘快捷键。若系统拒绝注册，播放器回退为前台控制。可用 ⌘Q、⌘W、菜单退出或红色关闭按钮。构建采用本地临时签名，未经 Apple 公证。
+
+
+## 许可证 / License
+
+GPL-3.0-or-later，详见 [LICENSE](LICENSE)。发布包内置的 FFmpeg 说明见 [NOTICE.md](NOTICE.md)。
+
+## 下载 / Releases
+
+在 GitHub Releases 页面下载 Windows (zip) 与 macOS (zip) 安装包。推送 `v*` 标签会由 GitHub Actions 自动打包并发布。
