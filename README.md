@@ -45,3 +45,11 @@ GPL-3.0-or-later，详见 [LICENSE](LICENSE)。发布包内置的 FFmpeg 说明�
 ## 下载 / Releases
 
 在 GitHub Releases 页面下载 Windows (zip) 与 macOS (zip) 安装包。推送 `v*` 标签会由 GitHub Actions 自动打包并发布。
+
+
+## 首次打开说明
+
+本项目没有购买代码签名证书，所以系统第一次可能会拦截，这是正常现象，不影响使用。所有代码和打包过程都公开在本仓库，可自行核对。
+
+- **macOS**：解压后把 `Audio Player.app` 拖进「应用程序」。第一次请在应用上**右键 → 打开**；若提示「已损坏」，在终端执行：`xattr -cr '/Applications/Audio Player.app'`，或到「系统设置 → 隐私与安全性」里点「仍要打开」。
+- **Windows**：解压后保留 `_internal` 文件夹，运行 `Audio Player.exe`。若出现「Windows 已保护你的电脑」，点**更多信息 → 仍要运行**。需要系统已安装 WebView2 运行时。

@@ -18,3 +18,6 @@ venv/
 .idea/
 .vscode/
 
+
+# 本机启动脚本
+启动 Audio Player.bat
