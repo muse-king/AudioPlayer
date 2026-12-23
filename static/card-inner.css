@@ -1,0 +1,56 @@
+.main {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(7px, 1.2vh, 10px);
+    overflow: visible;
+}
+
+.new-row-top,
+.new-row-mid,
+.new-row-bottom {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+}
+
+.new-row-mid {
+    gap: 8px;
+}
+
+.new-row-bottom {
+    gap: 8px;
+    height: 32px;
+}
+
+.track-name-empty {
+    width: 100%;
+    color: var(--quiet);
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.time-left,
+.time-right {
+    flex: 0 0 34px;
+    color: var(--muted);
+    font-family: "Consolas", "JetBrains Mono", monospace;
+    font-size: 11px;
+    line-height: 1;
+}
+
+.time-left {
+    text-align: left;
+}
+
+.time-right {
+    text-align: right;
+}

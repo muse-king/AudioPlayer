@@ -1,0 +1,90 @@
+.volume-container {
+    position: relative;
+    flex: 0 0 76px;
+    width: 76px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    overflow: visible;
+}
+
+.vol-slider-horizontal {
+    width: 100%;
+    height: 16px;
+    cursor: pointer;
+    background: transparent;
+}
+
+.vol-slider-horizontal::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background:
+        linear-gradient(
+            to right,
+            rgba(41, 230, 197, 0.88) 0%,
+            rgba(41, 230, 197, 0.88) calc(var(--vol-percentage) * 100%),
+            rgba(255, 255, 255, 0.12) calc(var(--vol-percentage) * 100%),
+            rgba(255, 255, 255, 0.12) 100%
+        );
+}
+
+.vol-slider-horizontal::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 7px rgba(41, 230, 197, 0.45);
+    transition:
+        transform var(--fast) ease,
+        background var(--fast) ease,
+        box-shadow var(--fast) ease;
+}
+
+.vol-slider-horizontal:hover::-webkit-slider-thumb,
+.vol-slider-horizontal:active::-webkit-slider-thumb {
+    transform: scale(1.25);
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(41, 230, 197, 0.8);
+}
+
+.vol-value {
+    position: absolute;
+    left: clamp(0px, calc((76px - 10px) * var(--vol-percentage) - 9px), 52px);
+    bottom: 28px;
+    width: 28px;
+    padding: 2px 0;
+    border-radius: 4px;
+    background: var(--accent);
+    color: #11151d;
+    box-shadow: 0 4px 10px rgba(41, 230, 197, 0.35);
+    font-family: "Consolas", "JetBrains Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(3px);
+    transition:
+        opacity var(--fast) ease,
+        transform var(--fast) ease;
+}
+
+.vol-value::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -3px;
+    transform: translateX(-50%);
+    border-width: 3px 3px 0;
+    border-style: solid;
+    border-color: var(--accent) transparent transparent;
+}
+
+.volume-container:hover .vol-value,
+.vol-slider-horizontal:active + .vol-value {
+    opacity: 1;
+    transform: translateY(0);
+}

@@ -1,0 +1,101 @@
+.card {
+    --progress-percentage: 0;
+    --vol-percentage: 1;
+    --zoom-transform: scale(1) translateZ(0);
+
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1vw, 14px);
+    padding: 26px 14px 14px;
+    overflow: visible;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    transform: scale(1) translateZ(0);
+    transform-origin: center;
+    transition:
+        transform var(--fast) cubic-bezier(0.4, 0, 1, 1),
+        box-shadow var(--fast) cubic-bezier(0.4, 0, 1, 1),
+        border-color var(--smooth) ease,
+        background var(--smooth) ease,
+        opacity var(--smooth) ease;
+    will-change: transform;
+    z-index: 1;
+    contain: layout style;
+}
+
+.card.hover-zoom {
+    background: var(--panel-hover);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-strong), 0 0 0 1px rgba(41, 230, 197, 0.2);
+    transform: var(--zoom-transform);
+    transition:
+        transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color var(--smooth) ease,
+        background var(--smooth) ease;
+    z-index: 20;
+}
+
+.card.empty-slot {
+    opacity: 0.48;
+    border-style: dashed;
+    background: rgba(18, 21, 28, 0.72);
+    box-shadow: none;
+}
+
+.card.empty-slot.hover-zoom {
+    opacity: 0.9;
+}
+
+.card.uploading-slot {
+    opacity: 0.86;
+    border-color: rgba(41, 230, 197, 0.38);
+    background: rgba(24, 33, 42, 0.92);
+}
+
+.card.uploading-slot .upload-tip {
+    color: var(--accent);
+}
+
+.card.active-group .badge {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+.card.playing-pulse {
+    animation: cardPulse 2s infinite ease-in-out;
+    border-color: rgba(41, 230, 197, 0.58);
+}
+
+.card.playing-pulse .badge {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: rgba(41, 230, 197, 0.45);
+    text-shadow: 0 0 8px rgba(41, 230, 197, 0.42);
+}
+
+.card::before,
+.card::after {
+    content: none;
+}
+
+@keyframes cardPulse {
+    0%,
+    100% {
+        box-shadow: var(--shadow), 0 0 0 rgba(41, 230, 197, 0);
+        background: var(--panel);
+    }
+
+    50% {
+        box-shadow: var(--shadow), 0 0 20px rgba(41, 230, 197, 0.22);
+        background: rgba(30, 36, 48, 0.94);
+    }
+}

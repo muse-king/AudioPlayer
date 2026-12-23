@@ -1,0 +1,36 @@
+.progress-slider {
+    flex: 1;
+    min-width: 0;
+    height: 16px;
+    cursor: pointer;
+    background: transparent;
+}
+
+.progress-slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background:
+        linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(255, 255, 255, 0.9) calc(var(--progress-percentage) * 100%),
+            rgba(255, 255, 255, 0.12) calc(var(--progress-percentage) * 100%),
+            rgba(255, 255, 255, 0.12) 100%
+        );
+}
+
+.progress-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+    transition: transform var(--fast) ease;
+}
+
+.progress-slider:hover::-webkit-slider-thumb,
+.progress-slider:active::-webkit-slider-thumb {
+    transform: scale(1.2);
+}

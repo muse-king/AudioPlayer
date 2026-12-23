@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Audio Player</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='card.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='card-inner.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='track-header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='progress-slider.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='action-buttons.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='volume-control.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+<body>
+    <div class="app">
+        <div class="content">
+            <div class="grid">
+                {% for s in slots %}
+                <div class="card" 
+                     data-idx="{{ s.slot }}" 
+                     data-url="{{ url_for('audio.serve_audio', filename=s.file_path[6:]) if s.file_path and not s.missing else '' }}" 
+                     data-name="{{ s.file_name if s.file_name else '' }}" 
+                     data-vol="{{ s.volume if s.volume is not none else 1.0 }}">
+                     <div class="badge">{{ "%02d"|format(s.slot + 1) }}</div>
+                     <div class="main">
+                         <div class="track-name" style="color: rgba(255, 255, 255, 0.25);">Loading...</div>
+                     </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div id="keypad" hidden role="status" title="小键盘 9 切换全局控制"></div>
+    <div id="status" role="alert"></div>
+    <script src="{{ url_for('static', filename='player.js') }}"></script>
+</body>
+</html>
